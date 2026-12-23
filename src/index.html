@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-FastCopy</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav class="menubar" id="menubar">
+    <div class="menu">
+      <button class="menu-btn" data-menu="file" data-i18n="menuFile">File</button>
+      <div class="menu-list hidden" id="menu-file">
+        <button id="mAddFiles" data-i18n="addFiles">Add files…</button>
+        <button id="mAddFolder" data-i18n="addFolder">Add folder…</button>
+        <button id="mPickDest" data-i18n="pickDest">Choose destination…</button>
+        <button id="mQuit" data-i18n="quit">Quit</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="edit" data-i18n="menuEdit">Edit</button>
+      <div class="menu-list hidden" id="menu-edit">
+        <button id="mSelectAll" data-i18n="selectAll">Select all sources</button>
+        <button id="mRemoveSelected" data-i18n="removeSelected">Remove selected</button>
+        <button id="mClearSources" data-i18n="clearSources">Clear source list</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="tools" data-i18n="menuTools">Tools</button>
+      <div class="menu-list hidden" id="menu-tools">
+        <button id="mOpenDest" data-i18n="openDest">Open destination folder</button>
+        <button id="mSettings" data-i18n="settings">Settings</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="help" data-i18n="menuHelp">Help</button>
+      <div class="menu-list hidden" id="menu-help">
+        <button id="mAbout" data-i18n="about">About</button>
+      </div>
+    </div>
+    <span class="spacer"></span>
+    <span id="countBadge" class="badge"></span>
+  </nav>
+
+  <div class="toolbar">
+    <div class="segmented" role="group">
+      <button id="modeCopy" class="seg active">📋 <span data-i18n="modeCopy">Copy</span></button>
+      <button id="modeMove" class="seg">🚚 <span data-i18n="modeMove">Move</span></button>
+    </div>
+    <button id="addFilesBtn">📄 <span data-i18n="addFilesShort">Add files</span></button>
+    <button id="addFolderBtn">📁 <span data-i18n="addFolderShort">Add folder</span></button>
+    <span class="spacer"></span>
+    <label class="row small" id="verifyWrap"><input type="checkbox" id="verifyOn">
+      <span data-i18n="verifyCopy">Verify after copy</span></label>
+    <button id="previewBtn" class="primary big">👀 <span data-i18n="preview">Preview…</span></button>
+  </div>
+
+  <div class="search-row">
+    <input id="search" type="search" autocomplete="off">
+    <span id="sourceCount" class="folder-count"></span>
+  </div>
+  <div id="warnBar" class="warn hidden"></div>
+  <div id="resultBar" class="result hidden"></div>
+</header>
+
+<main>
+  <section id="sourcePane">
+    <h2 data-i18n="sources">Source files &amp; folders</h2>
+    <div id="dropZone">
+      <div id="sourceList"></div>
+      <div id="emptyNote" class="list-note"></div>
+    </div>
+    <p class="hint" data-i18n="sourceHint">Drop files or folders anywhere on this window, or use Add files / Add folder. Nothing is copied until you preview and confirm.</p>
+    <div class="source-actions">
+      <button id="removeSelectedBtn" data-i18n="removeSelected">Remove selected</button>
+      <button id="clearSourcesBtn" data-i18n="clearSources">Clear source list</button>
+    </div>
+  </section>
+
+  <section id="destPane">
+    <h2 data-i18n="destination">Destination folder</h2>
+    <div class="dest-row">
+      <input id="destPath" type="text" spellcheck="false">
+      <button id="pickDestBtn" data-i18n="browse">Browse…</button>
+      <button id="openDestBtn" data-i18n="open">Open</button>
+    </div>
+    <p class="hint" id="modeHint"></p>
+    <div class="safety-box">
+      <h3 data-i18n="safetyTitle">How it stays safe</h3>
+      <ul>
+        <li data-i18n="safety1">Preview first: every file, size and conflict is shown before anything is written.</li>
+        <li data-i18n="safety2">Conflicts default to Skip. Overwrite or Rename only when you choose it.</li>
+        <li data-i18n="safety3">Overwriting copies to a temp file first, so Cancel never leaves a half-written file.</li>
+        <li data-i18n="safety4">Move verifies each copy (size + content) and asks again before deleting originals.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div id="previewPanel" class="modal hidden">
+  <div class="modal-card wide">
+    <h2 id="previewTitle"></h2>
+    <p class="hint" id="previewSummary"></p>
+    <div id="previewErrors" class="warn hidden"></div>
+    <div class="apply-all hidden" id="applyAll">
+      <span data-i18n="applyAll">All conflicts:</span>
+      <button data-apply="skip" data-i18n="actSkip">Skip</button>
+      <button data-apply="overwrite" data-i18n="actOverwrite">Overwrite</button>
+      <button data-apply="rename" data-i18n="actRename">Rename</button>
+    </div>
+    <div id="previewList" class="preview-list"></div>
+    <div class="modal-actions">
+      <button id="previewCancel" data-i18n="cancel">Cancel</button>
+      <button id="previewConfirm" class="primary"></button>
+    </div>
+  </div>
+</div>
+
+<div id="progressPanel" class="modal hidden">
+  <div class="modal-card wide">
+    <h2 id="progressTitle"></h2>
+    <div class="progress-label"><span data-i18n="overall">Overall</span><span id="overallPct"></span></div>
+    <div class="progress-wrap"><div id="overallBar" class="progress-bar"></div></div>
+    <div class="progress-label"><span data-i18n="currentFile">Current file</span><span id="filePct"></span></div>
+    <div class="progress-wrap small"><div id="fileBar" class="progress-bar alt"></div></div>
+    <p class="current-path" id="currentPath"></p>
+    <div class="stats-grid">
+      <div><span class="stat-label" data-i18n="statFiles">Files</span><span id="statFiles">–</span></div>
+      <div><span class="stat-label" data-i18n="statBytes">Copied</span><span id="statBytes">–</span></div>
+      <div><span class="stat-label" data-i18n="statSpeed">Speed</span><span id="statSpeed">–</span></div>
+      <div><span class="stat-label" data-i18n="statEta">Remaining</span><span id="statEta">–</span></div>
+      <div><span class="stat-label" data-i18n="statElapsed">Elapsed</span><span id="statElapsed">–</span></div>
+    </div>
+    <div class="modal-actions">
+      <button id="cancelBtn" class="danger" data-i18n="cancelJob">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="resultPanel" class="modal hidden">
+  <div class="modal-card wide">
+    <h2 id="resultTitle"></h2>
+    <p class="hint" id="resultSummary"></p>
+    <div id="resultList" class="preview-list"></div>
+    <div class="modal-actions">
+      <button id="openDestResultBtn" data-i18n="openDest">Open destination folder</button>
+      <button id="deleteOriginalsBtn" class="danger hidden"></button>
+      <button id="resultClose" class="primary" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="deletePanel" class="modal hidden">
+  <div class="modal-card wide">
+    <h2 data-i18n="deleteTitle">Delete originals?</h2>
+    <p class="hint" id="deleteSummary"></p>
+    <div id="deleteList" class="preview-list"></div>
+    <div class="modal-actions">
+      <button id="deleteCancel" data-i18n="keepOriginals">Keep originals</button>
+      <button id="deleteConfirm" class="danger" data-i18n="deleteConfirm">Delete originals</button>
+    </div>
+  </div>
+</div>
+
+<div id="settingsPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="settings">Settings</h2>
+    <label class="row"><span data-i18n="theme">Theme</span>
+      <select id="setTheme"></select></label>
+    <label class="row"><span data-i18n="language">Language</span>
+      <select id="setLang"><option value="en">English</option><option value="ko">한국어</option></select></label>
+    <p class="hint" id="dataPath"></p>
+    <div class="modal-actions">
+      <button id="settingsClose" class="primary" data-i18n="saveClose">Save &amp; Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="aboutPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="about">About</h2>
+    <p class="about-text" data-i18n="aboutText">Fast file copy and move for Linux, in the spirit of FastCopy. Pick sources and a destination, preview every file and conflict, then confirm. Progress shows per-file and overall bars with speed and time remaining, and Cancel is always available. Move verifies each copy before offering to delete the originals, and that deletion asks once more with the exact list. Permissions and timestamps are preserved; links are copied as links. No queue, sync or scheduling in this version.</p>
+    <div class="modal-actions">
+      <button id="aboutClose" class="primary" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<footer><span id="status"></span><span class="spacer"></span><span>omafastcopy-v3 · v0.3.0</span></footer>
+<script src="app.js"></script>
+</body>
+</html>

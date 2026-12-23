@@ -1,0 +1,51 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "FastCopy-style core only: Copy/Move modes, sources via Add files/Add folder buttons, drag & drop onto window, Open-With argv pre-fills sources only (no auto-run). Destination typed or browsed; missing destination created only after preview confirm. Preview lists every file/size/total and conflicts; each conflict defaults to Skip, Overwrite or Rename (name (1).ext) per file or apply-to-all. Overwrite copies to temp file in destination folder then renames, so cancel/failure leaves old destination untouched. Progress modal: overall + current-file bars, files done/total, bytes, live speed, ETA, elapsed, Cancel always available. Move always verifies (size + content hash read-back); only verified originals appear in a separate Delete-originals preview and are deleted only on confirm of that exact list, with destination re-check before each delete; source folders removed only if empty; skipped/failed never deleted. Result list per file copied/renamed/skipped/failed. Refuses folder-into-itself, file-onto-itself, and overwriting a destination folder with a file. Permissions/timestamps preserved, symlinks copied as links, empty folders kept, entry cap 500000. Pastel caramel folders+fast-arrow icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu, search filters source list.",
+      "features": [
+        "Copy and Move files/folders with subfolders, empty folders, permissions and timestamps preserved; links copied as links",
+        "Add sources by buttons, drag & drop, or Open With (pre-fill only, never auto-runs); destination typed or browsed",
+        "Preview before writing: every file, size, total, and conflicts defaulting to Skip with Overwrite/Rename per file or all at once",
+        "Progress with overall + per-file bars, speed, remaining time, elapsed, and Cancel; temp-file overwrite so cancel leaves no half-written file",
+        "Move verifies each copy (size + content) and asks again with the exact list before deleting originals; skipped/failed originals are never deleted",
+        "Per-file result list; refuses copying a folder into itself or a file onto itself",
+        "Pastel caramel icon/theme, 10 themes, English default / Korean saved, version in footer",
+        "Progress status window for long work: task, current item, real %/bar/done-total or indeterminate (no fake %), completion + failure notifications"
+      ],
+      "github": "",
+      "id": "omafastcopy",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v3",
+      "links": [],
+      "memo": "OneMoreApp public name OMA-FastCopy. Bufflo order #4 (2026-12-23), Xubuntu 24.04 KDE X11 first, Arch KVM next. Queue/sync/scheduling excluded in v1. File picker kdialog/zenity optional; install registers folder Open-With but does not change default file manager. Core tests done in the build environment; PC Tauri build/run not yet confirmed.",
+      "name": "OMA-FastCopy",
+      "site": "",
+      "versions": [
+        {
+          "version": "v2",
+          "date": "2026-12-23",
+          "status": "최신",
+          "blocked": false,
+          "memo": "",
+          "note": "v2: progress status window (task/current item/real % or indeterminate, done/total) + completion/failure notifications for long work; preview/confirm and design unchanged. v1 do not build. PC build/run not yet confirmed."
+        },
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: copy/move with source+destination selection and drag & drop, preview with skip/overwrite/rename conflicts (skip default), progress/speed/ETA per file and overall, cancel, result list, move verify then separate delete-originals confirm, pastel caramel icon, 10 themes, EN/KO.",
+          "status": "이전",
+          "version": "v1"
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-FastCopy (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omafastcopy"
+    }
+  ]
+}

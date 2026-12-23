@@ -1,0 +1,9 @@
+[package]
+name = "omafastcopy-core"
+version = "0.1.0"
+edition = "2021"
+description = "OMA-FastCopy core logic (copy/move planning, conflict preview, chunked copy with progress, verify, guarded source deletion)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
