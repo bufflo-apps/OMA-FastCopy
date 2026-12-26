@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v3",
  "display_version": "0.3.0",
- "released_at": "2026-12-25",
+ "released_at": "2026-12-27",
  "summary": "FastCopy-style core only: Copy/Move modes, sources via Add files/Add folder buttons, drag & drop onto window, Open-With argv pre-fills sources only (no auto-run). Destination typed or browsed; missing destination created only after preview confirm. Preview lists every file/size/total and conflicts; each conflict defaults to Skip, Overwrite or Rename (name (1).ext) per file or apply-to-all. Overwrite copies to temp file in destination folder then renames, so cancel/failure leaves old destination untouched. Progress modal: overall + current-file bars, files done/total, bytes, live speed, ETA, elapsed, Cancel always available. Move always verifies (size + content hash read-back); only verified originals appear in a separate Delete-originals preview and are deleted only on confirm of that exact list, with destination re-check before each delete; source folders removed only if empty; skipped/failed never deleted. Result list per file copied/renamed/skipped/failed. Refuses folder-into-itself, file-onto-itself, and overwriting a destination folder with a file. Permissions/timestamps preserved, symlinks copied as links, empty folders kept, entry cap 500000. Pastel caramel folders+fast-arrow icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu, search filters source list.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-FastCopy",
